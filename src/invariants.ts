@@ -57,14 +57,19 @@ export function checkInvariants(db: Db): InvariantResult[] {
   // 2. No approved proposal overwrote a newer version: each one was based on
   //    the version right before the one it produced, and versions have no gaps.
   {
-    const approved = all(
-      "SELECT id, document_id, base_version, result_version FROM proposals WHERE status = 'approved'",
-    );
+    const approved = all(`
+      SELECT p.id, p.document_id, p.base_version, p.result_version, v.version AS published
+      FROM proposals p
+      LEFT JOIN versions v ON v.proposal_id = p.id AND v.document_id = p.document_id
+        AND v.version = p.result_version
+      WHERE p.status = 'approved'`);
     const bad: string[] = [];
     for (const p of approved) {
       if (Number(p.result_version) !== Number(p.base_version) + 1) {
         bad.push(`proposal ${p.id}: based on v${p.base_version}, published v${p.result_version}`);
       }
+      if (p.published === null)
+        bad.push(`proposal ${p.id}: approved, but its version does not exist`);
     }
     const docs = all(`
       SELECT d.id, d.live_version, COUNT(v.version) AS n, MIN(v.version) AS lo, MAX(v.version) AS hi,
