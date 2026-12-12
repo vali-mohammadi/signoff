@@ -1,0 +1,120 @@
+{
+  "params": {
+    "seed": 7,
+    "agents": 8,
+    "editors": 2,
+    "viewers": 1,
+    "documents": 6,
+    "operations": 4000,
+    "webhooks": true
+  },
+  "ran_at": "2026-12-12T01:37:30.157Z",
+  "node": "v26.14.0",
+  "seconds": 43.1,
+  "processes": 12,
+  "calls": {
+    "total": 4002,
+    "audit_rows": 4002,
+    "by_tool": {
+      "create_document": {
+        "ok": 6
+      },
+      "list_proposals": {
+        "ok": 559
+      },
+      "read_document": {
+        "ok": 1366
+      },
+      "propose_change": {
+        "ok": 854,
+        "PERMISSION_DENIED": 97,
+        "VERSION_CONFLICT": 233
+      },
+      "list_documents": {
+        "ok": 202
+      },
+      "review_proposal": {
+        "PERMISSION_DENIED": 215,
+        "ok": 255,
+        "VERSION_CONFLICT": 52,
+        "SELF_APPROVAL": 24,
+        "NOT_PENDING": 9
+      },
+      "get_audit_log": {
+        "PERMISSION_DENIED": 108,
+        "ok": 22
+      }
+    }
+  },
+  "proposals": {
+    "made": 854,
+    "approved": 180,
+    "rejected": 75,
+    "stale": 52,
+    "pending_at_end": 547
+  },
+  "versions_published": 180,
+  "refused": {
+    "permission": 420,
+    "self_approval": 24,
+    "version_conflict_on_propose": 233,
+    "version_conflict_on_approve": 52,
+    "already_reviewed": 9
+  },
+  "webhooks": {
+    "events": 1161,
+    "delivered": 1161,
+    "failed": 0,
+    "requests_received": 1306,
+    "requests_failed_on_purpose": 145,
+    "retries": 145,
+    "duplicate_requests": 67,
+    "distinct_events_received": 1161,
+    "bad_signatures": 0
+  },
+  "invariants": [
+    {
+      "name": "approved_by_someone_else",
+      "description": "No version was published without an approval by a different identity with the editor or admin role.",
+      "checked": 180,
+      "violations": 0
+    },
+    {
+      "name": "no_lost_update",
+      "description": "No approved proposal overwrote a newer version: each was based on the version live at approval, and version numbers have no gaps.",
+      "checked": 186,
+      "violations": 0
+    },
+    {
+      "name": "reviews_match_status",
+      "description": "Every approved or rejected proposal has exactly one review by someone other than its author, and no other proposal has one.",
+      "checked": 854,
+      "violations": 0
+    },
+    {
+      "name": "audit_complete",
+      "description": "The audit log has exactly one matching row for every document created, proposal made, review recorded, version published and proposal marked stale.",
+      "checked": 1347,
+      "violations": 0
+    },
+    {
+      "name": "one_event_per_change",
+      "description": "Every proposal created, approved, rejected or marked stale has exactly one event in the outbox.",
+      "checked": 1161,
+      "violations": 0
+    }
+  ],
+  "extra_checks": [
+    {
+      "name": "every_call_logged",
+      "description": "The audit log has one row for every tool call the clients made, with the outcome each client was given.",
+      "ok": true
+    },
+    {
+      "name": "every_event_delivered",
+      "description": "Every event reached the receiver at least once with a valid signature, although the receiver failed about one request in ten on purpose.",
+      "ok": true
+    }
+  ],
+  "ok": true
+}

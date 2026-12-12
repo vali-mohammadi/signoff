@@ -75,9 +75,13 @@ CREATE INDEX IF NOT EXISTS deliveries_due ON deliveries(status, next_attempt_at)
 /** Open (and create if needed) a signoff database. Use ':memory:' in tests. */
 export function openDb(path: string): Db {
   const db = new DatabaseSync(path);
-  // WAL lets several server processes share one file. busy_timeout makes a
-  // writer wait for the lock instead of failing at once.
-  db.exec('PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 10000; PRAGMA foreign_keys = ON;');
+  // busy_timeout first: several server processes may open a new file at the
+  // same moment, and each must wait for the lock instead of failing at once.
+  db.exec('PRAGMA busy_timeout = 10000');
+  // WAL lets those processes share one file, with readers not blocking the writer.
+  db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
+  db.exec('BEGIN IMMEDIATE');
   db.exec(SCHEMA);
+  db.exec('COMMIT');
   return db;
 }

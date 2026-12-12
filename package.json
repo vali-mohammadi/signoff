@@ -5,6 +5,7 @@
   "license": "MIT",
   "author": "Vali Ollah Mohammadi",
   "type": "module",
+  "packageManager": "pnpm@12.4.1",
   "bin": {
     "signoff": "dist/cli.js"
   },
@@ -20,9 +21,10 @@
     "lint": "biome check .",
     "format": "biome check --write .",
     "test": "pnpm build && vitest run",
-    "demo": "tsx scripts/demo.ts",
+    "demo": "pnpm build && tsx scripts/demo.ts",
     "simulate": "pnpm build && tsx scripts/simulate.ts",
-    "review": "tsx src/cli.ts review"
+    "review": "tsx src/cli.ts review",
+    "review:demo": "tsx scripts/review-demo.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
