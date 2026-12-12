@@ -8,9 +8,9 @@
     "operations": 4000,
     "webhooks": true
   },
-  "ran_at": "2026-12-12T01:37:30.157Z",
+  "ran_at": "2026-12-12T01:43:58.978Z",
   "node": "v26.14.0",
-  "seconds": 43.1,
+  "seconds": 58.2,
   "processes": 12,
   "calls": {
     "total": 4002,
@@ -19,88 +19,88 @@
       "create_document": {
         "ok": 6
       },
-      "list_proposals": {
-        "ok": 559
-      },
       "read_document": {
-        "ok": 1366
+        "ok": 1392
+      },
+      "list_proposals": {
+        "ok": 518
       },
       "propose_change": {
-        "ok": 854,
-        "PERMISSION_DENIED": 97,
-        "VERSION_CONFLICT": 233
-      },
-      "list_documents": {
-        "ok": 202
+        "ok": 943,
+        "PERMISSION_DENIED": 87,
+        "VERSION_CONFLICT": 206
       },
       "review_proposal": {
-        "PERMISSION_DENIED": 215,
-        "ok": 255,
-        "VERSION_CONFLICT": 52,
-        "SELF_APPROVAL": 24,
-        "NOT_PENDING": 9
+        "ok": 230,
+        "PERMISSION_DENIED": 222,
+        "VERSION_CONFLICT": 39,
+        "SELF_APPROVAL": 20,
+        "NOT_PENDING": 1
+      },
+      "list_documents": {
+        "ok": 203
       },
       "get_audit_log": {
-        "PERMISSION_DENIED": 108,
-        "ok": 22
+        "PERMISSION_DENIED": 116,
+        "ok": 19
       }
     }
   },
   "proposals": {
-    "made": 854,
-    "approved": 180,
-    "rejected": 75,
-    "stale": 52,
-    "pending_at_end": 547
+    "made": 943,
+    "approved": 159,
+    "rejected": 71,
+    "stale": 39,
+    "pending_at_end": 674
   },
-  "versions_published": 180,
+  "versions_published": 159,
   "refused": {
-    "permission": 420,
-    "self_approval": 24,
-    "version_conflict_on_propose": 233,
-    "version_conflict_on_approve": 52,
-    "already_reviewed": 9
+    "permission": 425,
+    "self_approval": 20,
+    "version_conflict_on_propose": 206,
+    "version_conflict_on_approve": 39,
+    "already_reviewed": 1
   },
   "webhooks": {
-    "events": 1161,
-    "delivered": 1161,
+    "events": 1212,
+    "delivered": 1212,
     "failed": 0,
-    "requests_received": 1306,
-    "requests_failed_on_purpose": 145,
-    "retries": 145,
-    "duplicate_requests": 67,
-    "distinct_events_received": 1161,
+    "requests_received": 1360,
+    "requests_failed_on_purpose": 148,
+    "retries": 150,
+    "duplicate_requests": 69,
+    "distinct_events_received": 1212,
     "bad_signatures": 0
   },
   "invariants": [
     {
       "name": "approved_by_someone_else",
       "description": "No version was published without an approval by a different identity with the editor or admin role.",
-      "checked": 180,
+      "checked": 159,
       "violations": 0
     },
     {
       "name": "no_lost_update",
       "description": "No approved proposal overwrote a newer version: each was based on the version live at approval, and version numbers have no gaps.",
-      "checked": 186,
+      "checked": 165,
       "violations": 0
     },
     {
       "name": "reviews_match_status",
       "description": "Every approved or rejected proposal has exactly one review by someone other than its author, and no other proposal has one.",
-      "checked": 854,
+      "checked": 943,
       "violations": 0
     },
     {
       "name": "audit_complete",
       "description": "The audit log has exactly one matching row for every document created, proposal made, review recorded, version published and proposal marked stale.",
-      "checked": 1347,
+      "checked": 1377,
       "violations": 0
     },
     {
       "name": "one_event_per_change",
       "description": "Every proposal created, approved, rejected or marked stale has exactly one event in the outbox.",
-      "checked": 1161,
+      "checked": 1212,
       "violations": 0
     }
   ],
