@@ -66,6 +66,8 @@ export interface Proposal {
   status: ProposalStatus;
   result_version: number | null;
   created_at: string;
+  /** The text the proposal was written against. Only with include_base. */
+  base_content?: string;
 }
 
 export interface AuditEntry {
@@ -249,18 +251,27 @@ export class Desk {
 
   listProposals(
     who: Identity,
-    input: { status?: ProposalStatus; document_id?: string } = {},
+    input: { status?: ProposalStatus; document_id?: string; include_base?: boolean } = {},
   ): Proposal[] {
     const target: AuditTarget = { document_id: input.document_id ?? null, detail: { ...input } };
     return this.run(who, 'list_proposals', target, () => {
-      const rows = this.db
+      const proposals = this.db
         .prepare(
           `${PROPOSAL_SELECT}
            WHERE (?1 IS NULL OR p.status = ?1) AND (?2 IS NULL OR p.document_id = ?2)
            ORDER BY p.id`,
         )
-        .all(input.status ?? null, input.document_id ?? null);
-      return rows as unknown as Proposal[];
+        .all(input.status ?? null, input.document_id ?? null) as unknown as Proposal[];
+      if (input.include_base) {
+        const base = this.db.prepare(
+          'SELECT content FROM versions WHERE document_id = ? AND version = ?',
+        );
+        for (const proposal of proposals) {
+          const row = base.get(proposal.document_id, proposal.base_version) as { content: string };
+          proposal.base_content = row.content;
+        }
+      }
+      return proposals;
     });
   }
 
@@ -379,13 +390,16 @@ export class Desk {
   }
 
   /**
-   * Record a call that was refused before it reached an action, for example a
-   * sign-in with an email that has no role.
+   * Record something that happens outside the actions above, such as a
+   * sign-in to the review screen or a request with an unknown token.
    */
-  recordRefusal(actor: string, action: string, reason: string): void {
-    this.writeAudit({ id: actor, role: 'none' }, action, 'PERMISSION_DENIED', {
-      detail: { message: reason },
-    });
+  recordAccess(
+    who: { id: string; role: string },
+    action: string,
+    outcome: 'ok' | 'PERMISSION_DENIED',
+    message?: string,
+  ): void {
+    this.writeAudit(who, action, outcome, { detail: message ? { message } : {} });
   }
 
   /**
