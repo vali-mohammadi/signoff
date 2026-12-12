@@ -1,10 +1,45 @@
 # signoff
 
+[![CI](https://github.com/vali-mohammadi/signoff/actions/workflows/ci.yml/badge.svg)](https://github.com/vali-mohammadi/signoff/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 A shared desk where AI assistants can draft, but a person signs off before anything changes, and every step is logged.
 
-signoff is an MCP (Model Context Protocol) server for a set of documents: a handbook, an FAQ, a policy. Agents can read them and propose changes. A person with the right role approves or rejects each proposal. Nothing an agent writes goes live without that, and nobody overwrites a newer version by accident. It is for teams that want agents to help with shared text without giving them the pen.
+signoff is an MCP (Model Context Protocol) server for a set of documents: a handbook, an FAQ, a policy. Agents can read them and propose changes. A person with the right role approves or rejects each proposal. Nothing an agent writes goes live without that, and nobody overwrites a newer version by accident.
 
-## Result
+```text
+2. The drafting agent proposes a change to the support hours.
+   Proposal #1 is waiting for review. It is based on version 1.
+     - We answer support requests on weekdays from 9:00 to 17:00.
+     + We answer support requests on weekdays from 8:00 to 18:00.
+   The live document is still version 1. Nothing changed yet.
+
+3. The drafting agent tries to approve its own proposal.
+   Refused (PERMISSION_DENIED): role "agent" may not review_proposal.
+
+5. Maya, the human editor, approves the first proposal.
+   Approved. The handbook is now at version 2.
+
+6. Maya approves the second proposal, which was written against version 1.
+   Version conflict (VERSION_CONFLICT). It was stopped.
+```
+
+That is part of what `pnpm demo` prints.
+
+## Quick start
+
+Needs Node 22.13 or newer and pnpm.
+
+```bash
+git clone https://github.com/vali-mohammadi/signoff && cd signoff
+pnpm install
+pnpm demo          # a one-minute story in the terminal, no key needed
+pnpm review:demo   # the human review screen, with proposals waiting
+pnpm test          # 55 tests
+pnpm simulate      # rebuilds results/simulation.json
+```
+
+## Does it hold under load
 
 There is no model to benchmark here, so the evidence is a simulation. `pnpm simulate` starts 12 server processes on one database (8 scripted agents, 2 editors, 1 viewer, 1 admin), each with its own MCP client, and lets them work at the same time. I ran it on 12 December 2026 with seed 7, for 4,002 tool calls.
 
@@ -50,21 +85,6 @@ flowchart LR
 - **Audit log.** Every call, allowed or refused, writes one row (who, what, when, outcome) in the same transaction as the change.
 
 All of this is in [`src/desk.ts`](src/desk.ts). The MCP tools are `list_documents`, `read_document`, `propose_change`, `list_proposals`, `review_proposal`, `get_audit_log` and `create_document`. Documents are also MCP resources. [docs/rules.md](docs/rules.md) maps each rule to its test.
-
-## Run it
-
-Needs Node 22.13 or newer and pnpm.
-
-```bash
-git clone https://github.com/vali-mohammadi/signoff && cd signoff
-pnpm install
-pnpm demo          # a one-minute story in the terminal, no key needed
-pnpm review:demo   # the human review screen, with proposals waiting
-pnpm test          # 55 tests
-pnpm simulate      # rebuilds results/simulation.json
-```
-
-`pnpm demo` runs real MCP clients against real server processes: an agent proposes a change, tries to approve it and is refused, a second agent proposes on the same version, the editor approves the first, the second gets a version conflict, and the audit log is printed.
 
 ## Use it with Claude Code or Claude Desktop
 
