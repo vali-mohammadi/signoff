@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/vali-mohammadi/signoff/blob/main/docs/media/signoff.mp4"><img src="docs/media/signoff-poster.png" alt="Video, 22 seconds with sound: an AI agent proposes a change, is refused when it tries to approve it, a person signs off, and an approval against an old version is stopped" width="760"></a>
+  <a href="https://cdn.jsdelivr.net/gh/vali-mohammadi/signoff@main/docs/media/signoff.mp4"><img src="docs/media/signoff-poster.png" alt="Video, 22 seconds with sound: an AI agent proposes a change, is refused when it tries to approve it, a person signs off, and an approval against an old version is stopped" width="760"></a>
 </p>
 
 ## Try it with your coding agent
