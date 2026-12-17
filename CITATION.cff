@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "signoff"
+abstract: "An MCP server where AI agents propose changes to shared documents and a person signs off, with roles, version checks, an audit log and a 4,002-call concurrency test."
+type: software
+authors:
+  - family-names: Mohammadi
+    given-names: Vali
+version: 1.0.0
+date-released: 2026-12-18
+license: MIT
+repository-code: "https://github.com/vali-mohammadi/signoff"
+keywords:
+  - mcp
+  - ai-agents
+  - human-in-the-loop
+  - audit-log
+  - guardrails

@@ -1,0 +1,22 @@
+name: Try it on my setup
+description: You want agents to propose changes to your own documents through signoff and have a question.
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste tokens, private documents or personal data here. Describe the shape, not the content.
+  - type: textarea
+    id: setup
+    attributes:
+      label: Your setup
+      description: Which agents or MCP clients, which documents, and who should sign off.
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What you want to know or where you are stuck.
+    validations:
+      required: true

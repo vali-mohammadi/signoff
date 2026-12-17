@@ -1,0 +1,35 @@
+name: Bug report
+description: Something in the demo, the tests, the rules or the MCP server does not work as described.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, and what you got.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: Paste the command and its output. Remove any token first.
+      render: text
+  - type: input
+    id: node
+    attributes:
+      label: Node version and OS
+      placeholder: Node 22.13 on macOS 15
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - pnpm demo / pnpm test / pnpm simulate
+        - MCP server (stdio or HTTP)
+        - review screen
+        - webhooks
+        - sign-in
+        - other

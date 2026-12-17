@@ -1,9 +1,30 @@
 {
   "name": "signoff",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "An MCP server where AI agents propose document changes and a person signs off before anything goes live.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "ai-agents",
+    "human-in-the-loop",
+    "approval-workflow",
+    "audit-log",
+    "guardrails",
+    "typescript",
+    "sqlite",
+    "webhooks"
+  ],
   "license": "MIT",
   "author": "Vali Ollah Mohammadi",
+  "homepage": "https://github.com/vali-mohammadi/signoff#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vali-mohammadi/signoff.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vali-mohammadi/signoff/issues"
+  },
   "type": "module",
   "packageManager": "pnpm@12.4.1",
   "bin": {
